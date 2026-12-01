@@ -17,16 +17,6 @@ If both TLS files are missing, the server generates a self-signed certificate (`
 
 After startup, copy the generated `PMS` folder into your application. It contains `PMS/32800_CA.cer`, a byte-for-byte PEM copy of the public certificate `client.crt`. Keep the private key `client.key` next to the server and exclude it from Git.
 
-## Verify the server
-
-From the project directory, run:
-
-```powershell
-curl.exe --cacert PMS/32800_CA.cer https://127.0.0.1:32800/
-```
-
-The expected response is `{"description":"server_running"}`. The `POST /rest/neteco/appauthen/v1/smapp/app/token` endpoint returns fixed test credentials. Press `Ctrl+C` to stop the server.
-
 ## Python modules
 
 - `cryptography` is the only external dependency. It generates the RSA private key and X.509 certificate.
