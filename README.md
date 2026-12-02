@@ -1,24 +1,39 @@
 # NetEco Local HTTPS Server
 
-A local Python HTTPS server for testing Huawei NetEco authentication. It listens on `127.0.0.1:32800` and returns a fixed test response from the token endpoint.
+Choose either the Windows EXE version or the Python version. Run only one version at a time.
 
-## Installation and startup
+## Windows EXE version
 
-Place `netserver.py` and `requirements.txt` in the same directory. Open a terminal in that directory and run:
+1. Place `NetEcoServer.exe` in the same folder as `BatteryModbusTool.exe`.
+2. Close BatteryModbusTool, then open NetEcoServer.
+3. NetEco checks the application folder and prepares the required certificate automatically. Follow any messages displayed.
+4. Enter **Server IP**, **Username**, and **Password**. If both applications run on the same computer, leave the IP as `127.0.0.1`.
+5. Click **Start server** and wait for the **Running** status.
+6. Open BatteryModbusTool and connect using the same IP, username, and password. If a port is requested, use `32800`.
 
-```powershell
-python -m pip install -r requirements.txt
-python netserver.py
-```
+Keep NetEco running while using BatteryModbusTool.
 
-If both TLS files are missing, the server generates a self-signed certificate (`client.crt`) and a private key (`client.key`) next to the script. It reuses the pair on subsequent runs. If only one of the files is present, startup fails.
+To close everything, close BatteryModbusTool first, then click **Stop server** and close NetEco.
 
-## Application setup
+## Python version
 
-After startup, copy the generated `PMS` folder into your application. It contains `PMS/32800_CA.cer`, a byte-for-byte PEM copy of the public certificate `client.crt`. Keep the private key `client.key` next to the server and exclude it from Git.
+1. Install Python if it is not already installed.
+2. Place `netserver.py` and `requirements.txt` in the same folder.
+3. Open a terminal in that folder and install the requirements:
 
-## Python modules
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
 
-- `cryptography` is the only external dependency. It generates the RSA private key and X.509 certificate.
-- `http.server` and `ssl` provide the HTTP server and TLS support.
-- `json`, `logging`, `datetime`, `ipaddress`, `os`, `pathlib`, and `tempfile` are part of the Python standard library.
+4. Close BatteryModbusTool, then start the server:
+
+   ```powershell
+   python netserver.py
+   ```
+
+5. Copy the generated `PMS` folder into the BatteryModbusTool folder. If prompted, replace the existing `32800_CA.cer` file.
+6. Open BatteryModbusTool and use server IP `127.0.0.1` and port `32800`. This Python version returns a successful test response without checking the username or password.
+
+Keep the terminal open while using BatteryModbusTool. Leave the generated `client.crt` and `client.key` files beside the script.
+
+To close everything, close BatteryModbusTool first, then press **Ctrl+C** in the terminal.
